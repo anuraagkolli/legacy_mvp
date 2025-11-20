@@ -1,8 +1,8 @@
 import { Navigation } from "@/components/Navigation";
 import { HeroSection } from "@/components/HeroSection";
-import { SportsOverview } from "@/components/SportsOverview";
 import { LittlesShowcase } from "@/components/LittlesShowcase";
 import { FoundationSection } from "@/components/FoundationSection";
+import { Sponsors } from "@/components/Sponsors";
 import { Footer } from "@/components/Footer";
 
 const Index = () => {
@@ -10,9 +10,9 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
       <HeroSection />
-      <SportsOverview />
       <LittlesShowcase />
       <FoundationSection />
+      <Sponsors />
       <Footer />
     </div>
   );
