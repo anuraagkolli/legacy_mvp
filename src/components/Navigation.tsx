@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
@@ -13,159 +14,90 @@ import {
 export const Navigation = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const sportsMenu = [
-    {
-      name: "Basketball",
-      subcategories: [
-        { title: "Travel & Local Clubs", items: ["Legacy Elite Basketball", "Legacy Local Basketball Club"] },
-        { title: "Youth Leagues", items: ["Ages 8-10", "Ages 11-13", "Ages 14-17"] },
-        { title: "Adult Leagues", items: ["Men's League", "Women's League", "Co-Ed League"] },
-        { title: "Little Dribblers", items: ["Ages 2-8"] },
-      ],
-    },
-    {
-      name: "Soccer",
-      subcategories: [
-        { title: "Travel & Local Clubs", items: ["Legacy Elite Soccer", "Legacy Local Soccer Club"] },
-        { title: "Youth Leagues", items: ["Ages 6-8", "Ages 9-12", "Ages 13-17"] },
-        { title: "Adult Leagues", items: ["Men's League", "Women's League"] },
-      ],
-    },
-    { name: "Volleyball", subcategories: [] },
-    { name: "Football", subcategories: [] },
-    { name: "Baseball", subcategories: [] },
-    { name: "Softball", subcategories: [] },
-    { name: "Cheer", subcategories: [] },
-  ];
-
-  const littlesPrograms = [
-    "Little Dribblers (Basketball)",
-    "Little Kickers (Soccer)",
-    "Little Sluggers (Baseball/Softball)",
-    "Little Spikers (Volleyball)",
-    "Little Gridiron (Football)",
+  const sports = [
+    { name: "Basketball", path: "/basketball" },
+    { name: "Soccer", path: "/soccer" },
+    { name: "Volleyball", path: "/volleyball" },
+    { name: "Baseball", path: "/baseball" },
+    { name: "Softball", path: "/softball" },
+    { name: "Football", path: "/football" },
+    { name: "Cheer", path: "/cheer" },
   ];
 
   return (
-    <nav className="sticky top-0 z-50 bg-background border-b border-border">
+    <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-primary flex items-center justify-center rounded">
+          <Link to="/" className="flex items-center gap-3 group">
+            <div className="w-12 h-12 bg-primary flex items-center justify-center rounded-lg transition-transform group-hover:scale-105">
               <span className="text-gold font-bold text-xl">LSP</span>
             </div>
             <div className="hidden md:block">
               <h1 className="text-xl font-bold text-foreground">Legacy Sports Park</h1>
               <p className="text-xs text-muted-foreground">Lafayette, Indiana</p>
             </div>
-          </div>
+          </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-6">
+          <div className="hidden lg:flex items-center gap-8">
             <NavigationMenu>
               <NavigationMenuList>
-                {/* Sports Dropdown */}
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="text-base">Sports</NavigationMenuTrigger>
+                  <NavigationMenuTrigger className="text-base font-medium">Sports</NavigationMenuTrigger>
                   <NavigationMenuContent>
-                    <div className="w-[600px] p-4 bg-popover">
-                      <div className="grid grid-cols-2 gap-4">
-                        {sportsMenu.map((sport) => (
-                          <div key={sport.name} className="space-y-2">
-                            <h3 className="font-bold text-foreground">{sport.name}</h3>
-                            {sport.subcategories.map((sub) => (
-                              <div key={sub.title} className="ml-2">
-                                <p className="text-sm font-semibold text-muted-foreground">{sub.title}</p>
-                                {sub.items?.map((item) => (
-                                  <NavigationMenuLink
-                                    key={item}
-                                    className="block text-sm text-foreground hover:text-accent py-1 hover:underline cursor-pointer"
-                                  >
-                                    {item}
-                                  </NavigationMenuLink>
-                                ))}
-                              </div>
-                            ))}
-                          </div>
+                    <div className="w-[400px] p-6 bg-popover">
+                      <div className="grid grid-cols-2 gap-3">
+                        {sports.map((sport) => (
+                          <Link key={sport.name} to={sport.path}>
+                            <NavigationMenuLink className="block px-4 py-3 rounded-lg text-foreground hover:bg-accent/10 hover:text-accent transition-all cursor-pointer font-medium">
+                              {sport.name}
+                            </NavigationMenuLink>
+                          </Link>
                         ))}
                       </div>
                     </div>
                   </NavigationMenuContent>
                 </NavigationMenuItem>
-
-                {/* Littles Programs */}
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="text-base">Littles Programs</NavigationMenuTrigger>
-                  <NavigationMenuContent>
-                    <div className="w-[400px] p-4 bg-popover">
-                      <p className="text-sm text-muted-foreground mb-3">Ages 2-8 - Where Champions Begin</p>
-                      {littlesPrograms.map((program) => (
-                        <NavigationMenuLink
-                          key={program}
-                          className="block text-foreground hover:text-accent py-2 hover:underline cursor-pointer"
-                        >
-                          {program}
-                        </NavigationMenuLink>
-                      ))}
-                    </div>
-                  </NavigationMenuContent>
+                  <NavigationMenuLink className="text-base font-medium px-4 py-2 hover:text-accent cursor-pointer transition-colors">
+                    Littles Programs
+                  </NavigationMenuLink>
                 </NavigationMenuItem>
-
-                {/* Other Menu Items */}
                 <NavigationMenuItem>
-                  <NavigationMenuLink className="text-base px-4 py-2 hover:text-accent cursor-pointer">
+                  <NavigationMenuLink className="text-base font-medium px-4 py-2 hover:text-accent cursor-pointer transition-colors">
                     Foundation
                   </NavigationMenuLink>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
-                  <NavigationMenuLink className="text-base px-4 py-2 hover:text-accent cursor-pointer">
+                  <NavigationMenuLink className="text-base font-medium px-4 py-2 hover:text-accent cursor-pointer transition-colors">
                     Tournaments
                   </NavigationMenuLink>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
-                  <NavigationMenuLink className="text-base px-4 py-2 hover:text-accent cursor-pointer">
-                    Training
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-                <NavigationMenuItem>
-                  <NavigationMenuLink className="text-base px-4 py-2 hover:text-accent cursor-pointer">
-                    Camps & Clinics
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-                <NavigationMenuItem>
-                  <NavigationMenuLink className="text-base px-4 py-2 hover:text-accent cursor-pointer">
+                  <NavigationMenuLink className="text-base font-medium px-4 py-2 hover:text-accent cursor-pointer transition-colors">
                     About Us
                   </NavigationMenuLink>
                 </NavigationMenuItem>
               </NavigationMenuList>
             </NavigationMenu>
-
-            <Button variant="default" size="lg" className="bg-gold hover:bg-gold-dark text-primary font-bold">
+            <Button size="lg" className="bg-gold hover:bg-gold-dark text-primary font-bold shadow-md transition-all hover:shadow-lg hover:scale-105">
               Register Now
             </Button>
           </div>
 
-          {/* Mobile Menu Button */}
           <button className="lg:hidden text-foreground" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
             {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
         </div>
 
-        {/* Mobile Menu */}
         {mobileMenuOpen && (
           <div className="lg:hidden py-4 border-t border-border">
             <div className="space-y-2">
-              <Button variant="ghost" className="w-full justify-start text-base">Sports</Button>
-              <Button variant="ghost" className="w-full justify-start text-base">Littles Programs</Button>
-              <Button variant="ghost" className="w-full justify-start text-base">Foundation</Button>
-              <Button variant="ghost" className="w-full justify-start text-base">Tournaments</Button>
-              <Button variant="ghost" className="w-full justify-start text-base">Training</Button>
-              <Button variant="ghost" className="w-full justify-start text-base">Camps & Clinics</Button>
-              <Button variant="ghost" className="w-full justify-start text-base">About Us</Button>
-              <Button className="w-full bg-gold hover:bg-gold-dark text-primary font-bold mt-4">
-                Register Now
-              </Button>
+              <Button variant="ghost" className="w-full justify-start text-base font-medium">Sports</Button>
+              <Button variant="ghost" className="w-full justify-start text-base font-medium">Littles Programs</Button>
+              <Button variant="ghost" className="w-full justify-start text-base font-medium">Foundation</Button>
+              <Button variant="ghost" className="w-full justify-start text-base font-medium">Tournaments</Button>
+              <Button variant="ghost" className="w-full justify-start text-base font-medium">About Us</Button>
+              <Button className="w-full bg-gold hover:bg-gold-dark text-primary font-bold mt-4">Register Now</Button>
             </div>
           </div>
         )}

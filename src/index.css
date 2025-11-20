@@ -10,80 +10,53 @@ All colors MUST be HSL.
   :root {
     --background: 0 0% 100%;
     --foreground: 0 0% 0%;
-
     --card: 0 0% 100%;
     --card-foreground: 0 0% 0%;
-
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 0%;
-
-    /* Black primary for Legacy Sports Park */
     --primary: 0 0% 0%;
     --primary-foreground: 0 0% 100%;
-
-    /* Gold/Tan secondary colors */
-    --secondary: 34 38% 76%;
+    --secondary: 34 55% 65%;
     --secondary-foreground: 0 0% 0%;
-
-    --gold: 34 38% 76%;
-    --gold-light: 34 36% 85%;
-    --gold-dark: 34 40% 65%;
-
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
-
-    --accent: 34 38% 76%;
+    --muted: 0 0% 97%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 34 55% 65%;
     --accent-foreground: 0 0% 0%;
-
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
+    --border: 0 0% 92%;
+    --input: 0 0% 92%;
     --ring: 0 0% 0%;
-
-    --radius: 0.5rem;
-
-    /* Custom gradients for athletic feel */
-    --gradient-hero: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(34 38% 76%) 0%, hsl(34 36% 85%) 100%);
+    --radius: 0.75rem;
     
-    /* Transitions */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --gold: 34 60% 62%;
+    --gold-dark: 34 60% 52%;
+    
+    --shadow-sm: 0 2px 8px -2px hsl(0 0% 0% / 0.08);
+    --shadow-md: 0 4px 16px -4px hsl(0 0% 0% / 0.12);
+    --shadow-lg: 0 8px 32px -8px hsl(0 0% 0% / 0.15);
   }
 
   .dark {
-    --background: 0 0% 5%;
-    --foreground: 0 0% 98%;
-
-    --card: 0 0% 8%;
-    --card-foreground: 0 0% 98%;
-
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 5%;
+    --card-foreground: 0 0% 100%;
     --popover: 0 0% 5%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 0%;
-
-    --secondary: 34 38% 76%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 34 55% 65%;
     --secondary-foreground: 0 0% 0%;
-
-    --gold: 34 38% 76%;
-    --gold-light: 34 36% 85%;
-    --gold-dark: 34 40% 65%;
-
     --muted: 0 0% 15%;
     --muted-foreground: 0 0% 65%;
-
-    --accent: 34 38% 76%;
+    --accent: 34 55% 65%;
     --accent-foreground: 0 0% 0%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 34 38% 76%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 0 0% 100%;
   }
 }
 
