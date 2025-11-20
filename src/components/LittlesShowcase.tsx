@@ -1,64 +1,77 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import kidsImage from "@/assets/kids-soccer.jpg";
+import littleDribblers from "@/assets/Little-Dribblers.jpg";
+import littleKickers from "@/assets/Little-Kicker.jpg";
+import littleSluggersImg from "@/assets/Little-Sluggers.jpg";
+import littleSpikersImg from "@/assets/Little-Spikers.jpg";
+import littleGridironImg from "@/assets/Little-Gridiron.jpg";
 
 export const LittlesShowcase = () => {
   const littlesPrograms = [
-    { name: "Little Dribblers", sport: "Basketball", ages: "2-8" },
-    { name: "Little Kickers", sport: "Soccer", ages: "2-8" },
-    { name: "Little Sluggers", sport: "Baseball/Softball", ages: "3-8" },
-    { name: "Little Spikers", sport: "Volleyball", ages: "4-8" },
-    { name: "Little Gridiron", sport: "Football", ages: "4-8" },
+    { name: "Little Dribblers", sport: "Basketball", ages: "2-8", image: littleDribblers, path: "/basketball#littles" },
+    { name: "Little Kickers", sport: "Soccer", ages: "2-8", image: littleKickers, path: "/soccer#littles" },
+    { name: "Little Sluggers", sport: "Baseball/Softball", ages: "3-8", image: littleSluggersImg, path: "/baseball#littles" },
+    { name: "Little Spikers", sport: "Volleyball", ages: "4-8", image: littleSpikersImg, path: "/volleyball#littles" },
+    { name: "Little Gridiron", sport: "Football", ages: "4-8", image: littleGridironImg, path: "/football#littles" },
   ];
 
   return (
-    <section className="py-20 bg-muted">
+    <section id="littles" className="py-24 bg-white">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+        <div className="text-center mb-16">
+          <p className="text-sm uppercase tracking-wider text-accent font-semibold mb-3">Ages 2-8</p>
+          <h2 className="text-4xl md:text-6xl font-bold text-foreground mb-6 tracking-tight">
             Start Young, Dream Big
           </h2>
-          <p className="text-xl text-accent font-semibold mb-2">Our Littles Programs (Ages 2-8)</p>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-light">
             The perfect introduction to sports. Lock in the fundamentals early and graduate to excellence.
           </p>
         </div>
 
         {/* Visual Progression */}
-        <div className="mb-12 flex items-center justify-center gap-4 flex-wrap">
-          <div className="bg-white rounded-lg px-6 py-4 shadow-md">
-            <p className="font-bold text-foreground">Ages 2-8</p>
-            <p className="text-sm text-muted-foreground">Littles Programs</p>
+        <div className="mb-16 flex items-center justify-center gap-3 flex-wrap max-w-4xl mx-auto">
+          <div className="bg-white border border-border px-6 py-3 rounded-sm">
+            <p className="font-semibold text-foreground text-sm">Ages 2-8</p>
+            <p className="text-xs text-muted-foreground uppercase tracking-wide">Littles</p>
           </div>
-          <ArrowRight className="text-accent" size={32} />
-          <div className="bg-white rounded-lg px-6 py-4 shadow-md">
-            <p className="font-bold text-foreground">Ages 8-12</p>
-            <p className="text-sm text-muted-foreground">Youth Leagues</p>
+          <ArrowRight className="text-muted-foreground" size={20} />
+          <div className="bg-white border border-border px-6 py-3 rounded-sm">
+            <p className="font-semibold text-foreground text-sm">Ages 8-12</p>
+            <p className="text-xs text-muted-foreground uppercase tracking-wide">Youth</p>
           </div>
-          <ArrowRight className="text-accent" size={32} />
-          <div className="bg-white rounded-lg px-6 py-4 shadow-md">
-            <p className="font-bold text-foreground">Ages 13-18</p>
-            <p className="text-sm text-muted-foreground">Travel & Competitive</p>
+          <ArrowRight className="text-muted-foreground" size={20} />
+          <div className="bg-white border border-border px-6 py-3 rounded-sm">
+            <p className="font-semibold text-foreground text-sm">Ages 13-18</p>
+            <p className="text-xs text-muted-foreground uppercase tracking-wide">Travel</p>
           </div>
-          <ArrowRight className="text-accent" size={32} />
-          <div className="bg-gold rounded-lg px-6 py-4 shadow-md">
-            <p className="font-bold text-primary">College & Beyond</p>
-            <p className="text-sm text-primary/80">Elite Athletes</p>
+          <ArrowRight className="text-muted-foreground" size={20} />
+          <div className="bg-primary border border-primary px-6 py-3 rounded-sm">
+            <p className="font-semibold text-gold text-sm">College & Beyond</p>
+            <p className="text-xs text-gold/80 uppercase tracking-wide">Elite</p>
           </div>
         </div>
 
         {/* Programs Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 mb-20">
           {littlesPrograms.map((program) => (
-            <Card key={program.name} className="p-6 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-bold text-foreground mb-2">{program.name}</h3>
-              <p className="text-accent font-semibold mb-1">{program.sport}</p>
-              <p className="text-muted-foreground mb-4">Ages {program.ages}</p>
-              <Button variant="outline" className="w-full">
-                Learn More
-              </Button>
-            </Card>
+            <Link key={program.name} to={program.path}>
+              <div className="group cursor-pointer">
+                <div className="bg-gradient-to-br from-[#d8c1aa] to-[#e8dacc] p-6 flex items-center justify-center h-40 mb-4 transition-transform group-hover:scale-105">
+                  <img
+                    src={program.image}
+                    alt={program.name}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="text-center">
+                  <h3 className="text-base font-semibold text-foreground mb-1">{program.name}</h3>
+                  <p className="text-xs text-muted-foreground uppercase tracking-wide">{program.sport}</p>
+                </div>
+              </div>
+            </Link>
           ))}
         </div>
 
