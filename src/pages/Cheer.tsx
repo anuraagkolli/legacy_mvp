@@ -1,26 +1,22 @@
 import { SportPage } from "./SportPage";
-import heroImage from "@/assets/hero-sports-facility.jpg";
+import cheerImage from "@/assets/2H3A3056-scaled.jpg";
 
 const Cheer = () => {
   return (
     <SportPage
       sportName="Cheer"
-      heroImage={heroImage}
+      heroImage={cheerImage}
       programs={{
         travel: [
-          "Legacy Elite Cheer",
-          "Legacy All-Star Cheer"
+          "Legacy Ultimate Cheer",
+          "Legacy League Cheerleading"
         ],
         youth: [
-          "Ages 6-8",
-          "Ages 9-12",
-          "Ages 13-18"
+          "Cheer Classes (Ages 5-18)"
         ],
-        adult: [
-          "Adult Cheer Team"
-        ],
+        adult: [],
         littles: [
-          "Tiny Cheer (Ages 3-6)"
+          "Little Cheer (Ages 3-8)"
         ]
       }}
     />

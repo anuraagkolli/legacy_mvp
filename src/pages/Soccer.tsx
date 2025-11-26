@@ -1,5 +1,5 @@
 import { SportPage } from "./SportPage";
-import soccerImage from "@/assets/kids-soccer.jpg";
+import soccerImage from "@/assets/54512367_l-scaled.jpg";
 
 const Soccer = () => {
   return (
@@ -8,17 +8,14 @@ const Soccer = () => {
       heroImage={soccerImage}
       programs={{
         travel: [
-          "Legacy Elite Soccer (Travel)",
-          "Legacy Local Soccer Club"
+          "LFL (Lafayette Football League)",
+          "Legacy Blaze FC"
         ],
         youth: [
-          "Ages 6-8",
-          "Ages 9-12",
-          "Ages 13-17"
+          "Youth Leagues (Ages 5-18)"
         ],
         adult: [
-          "Men's League",
-          "Women's League"
+          "Adult Leagues (Ages 18+)"
         ],
         littles: [
           "Little Kickers (Ages 2-8)"

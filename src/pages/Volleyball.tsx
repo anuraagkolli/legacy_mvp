@@ -1,5 +1,5 @@
 import { SportPage } from "./SportPage";
-import volleyballImage from "@/assets/volleyball-action.jpg";
+import volleyballImage from "@/assets/2H3A3056-scaled.jpg";
 
 const Volleyball = () => {
   return (
@@ -8,21 +8,16 @@ const Volleyball = () => {
       heroImage={volleyballImage}
       programs={{
         travel: [
-          "Legacy Elite Volleyball",
-          "Legacy Local Volleyball Club"
+          "Legacy Heat Volleyball Club"
         ],
         youth: [
-          "Ages 10-12",
-          "Ages 13-15",
-          "Ages 16-18"
+          "Youth Leagues (Ages 5-18)"
         ],
         adult: [
-          "Men's League",
-          "Women's League",
-          "Co-Ed League"
+          "Adult Leagues (Ages 18+)"
         ],
         littles: [
-          "Little Spikers (Ages 6-8)"
+          "Little Spikers (Ages 4-8)"
         ]
       }}
     />

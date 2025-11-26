@@ -1,26 +1,19 @@
 import { SportPage } from "./SportPage";
-import heroImage from "@/assets/hero-sports-facility.jpg";
+import baseballImage from "@/assets/54512367_l-scaled.jpg";
 
 const Baseball = () => {
   return (
     <SportPage
-      sportName="Baseball"
-      heroImage={heroImage}
+      sportName="Baseball / Softball"
+      heroImage={baseballImage}
       programs={{
-        travel: [
-          "Legacy Elite Baseball",
-          "Legacy Local Baseball Club"
-        ],
+        travel: [],
         youth: [
-          "Ages 8-10",
-          "Ages 11-13",
-          "Ages 14-18"
+          "Training Programs (All Ages)"
         ],
-        adult: [
-          "Men's League"
-        ],
+        adult: [],
         littles: [
-          "Little Sluggers (Ages 4-8)"
+          "Little Sluggers (Ages 3-8)"
         ]
       }}
     />

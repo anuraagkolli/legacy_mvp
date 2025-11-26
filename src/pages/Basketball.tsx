@@ -1,5 +1,5 @@
 import { SportPage } from "./SportPage";
-import basketballImage from "@/assets/basketball-action.jpg";
+import basketballImage from "@/assets/2H3A3056-scaled.jpg";
 
 const Basketball = () => {
   return (
@@ -8,18 +8,14 @@ const Basketball = () => {
       heroImage={basketballImage}
       programs={{
         travel: [
-          "Legacy Elite Basketball (Travel)",
-          "Legacy Local Basketball Club"
+          "Legacy Legends",
+          "Legacy Ice / Legacy Force AAU"
         ],
         youth: [
-          "Ages 8-10",
-          "Ages 11-13",
-          "Ages 14-17"
+          "Youth Leagues (Ages 5-18)"
         ],
         adult: [
-          "Men's League",
-          "Women's League",
-          "Co-Ed League"
+          "Adult Leagues (Ages 18+)"
         ],
         littles: [
           "Little Dribblers (Ages 2-8)"

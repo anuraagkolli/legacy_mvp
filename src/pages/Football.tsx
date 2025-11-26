@@ -1,26 +1,24 @@
 import { SportPage } from "./SportPage";
-import heroImage from "@/assets/hero-sports-facility.jpg";
+import footballImage from "@/assets/54512367_l-scaled.jpg";
 
 const Football = () => {
   return (
     <SportPage
       sportName="Football"
-      heroImage={heroImage}
+      heroImage={footballImage}
       programs={{
         travel: [
-          "Legacy Elite Football",
-          "Legacy Local Football Club"
+          "Legacy Lions 7v7",
+          "NFL Flag Football"
         ],
         youth: [
-          "Ages 8-10",
-          "Ages 11-13",
-          "Ages 14-18"
+          "Youth Leagues (Ages 5-18)"
         ],
         adult: [
-          "Men's League"
+          "Adult Flag Football Leagues (Ages 18+)"
         ],
         littles: [
-          "Little Gridiron (Ages 5-8)"
+          "Little Gridiron (Ages 4-8)"
         ]
       }}
     />
